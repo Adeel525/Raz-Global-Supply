@@ -34,9 +34,9 @@ export function SiteHeader({ commerceEnabled, cartCount }: { commerceEnabled: bo
 
   return (
     <div className="sticky top-0 z-40" style={{ viewTransitionName: "site-header" }}>
-      <div className="flex h-[30px] items-center justify-center gap-3 bg-deep px-4 text-[9px] font-bold tracking-[0.22em] text-[#d4dbe2] uppercase">
+      <div className="flex min-h-[30px] flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-deep px-4 py-1.5 text-[9px] font-bold tracking-[0.14em] text-[#d4dbe2] uppercase sm:tracking-[0.22em]">
         {company.announcement.map((item, index) => (
-          <span key={item} className="inline-flex items-center gap-3">
+          <span key={item} className="inline-flex items-center gap-3 whitespace-nowrap">
             {index > 0 ? <span className="text-gold" aria-hidden="true">|</span> : null}
             {item}
           </span>
@@ -73,7 +73,7 @@ export function SiteHeader({ commerceEnabled, cartCount }: { commerceEnabled: bo
               </Button>
             ) : null}
             <Button variant="gold" className="hidden sm:inline-flex" asChild>
-              <Link href="/request-a-quote">Request a Quote</Link>
+              <Link href="/contact">Contact Us</Link>
             </Button>
             <Sheet open={open} onOpenChange={(next) => setMenuPath(next ? pathname : null)}>
               <SheetTrigger asChild>
@@ -99,7 +99,7 @@ export function SiteHeader({ commerceEnabled, cartCount }: { commerceEnabled: bo
                     </SheetClose>
                   ) : null}
                   <Button variant="gold" className="mt-4" asChild>
-                    <Link href="/request-a-quote">Request a Quote</Link>
+                    <Link href="/contact">Contact Us</Link>
                   </Button>
                 </nav>
               </SheetContent>

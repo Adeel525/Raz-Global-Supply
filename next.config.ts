@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  async redirects() {
+    return [
+      { source: "/global-trade", destination: "/capabilities", permanent: true },
+      { source: "/request-a-quote", destination: "/contact", permanent: true },
+      { source: "/supplier-partnership", destination: "/contact", permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

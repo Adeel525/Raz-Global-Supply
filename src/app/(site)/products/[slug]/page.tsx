@@ -13,7 +13,7 @@ async function ProductView({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const result = await getPublishedProduct(slug)
   if (!result.database || ("error" in result && result.error)) {
-    return <p className="px-[7vw] py-16 text-sm" role="alert">This product cannot be loaded until the database is available.</p>
+    return <p className="px-[7vw] py-16 text-sm">This product is not available to view right now. Please contact our team for product information.</p>
   }
   if (!result.product || !result.catalog) notFound()
   const product = result.product
@@ -77,7 +77,7 @@ async function ProductView({ params }: { params: Promise<{ slug: string }> }) {
           <h2 className="font-heading text-2xl font-bold">Related products</h2>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {result.related.map((item) => (
-              <li key={item.id}><Link className="lift-card block border border-[#d7d4cc] bg-white p-4" href={`/products/${item.slug}`}>{item.name}<span className="mt-2 block text-sm text-[#5c6874]">{item.priceMinor != null && item.currency ? formatMoney(item.priceMinor, item.currency) : "Quote only"}</span></Link></li>
+              <li key={item.id}><Link className="lift-card block border border-[#d7d4cc] bg-white p-4" href={`/products/${item.slug}`}>{item.name}<span className="mt-2 block text-sm text-[#5c6874]">{item.priceMinor != null && item.currency ? formatMoney(item.priceMinor, item.currency) : "Contact for details"}</span></Link></li>
             ))}
           </ul>
         </section>

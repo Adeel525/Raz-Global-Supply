@@ -138,7 +138,7 @@ export function priceCart(
     if (!price) {
       issues.push({
         productId: request.productId,
-        message: "A public price is not available. Request a quote instead.",
+        message: "A public price is not available. Contact us for product information.",
       })
       continue
     }

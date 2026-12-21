@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
 import { SiteImage } from "@/components/media/site-image"
 import { PageHeader } from "@/components/layout/page-header"
 import { PhotoReveal } from "@/components/motion/photo-reveal"
@@ -23,23 +22,15 @@ export default function AboutPage() {
       <PageHeader kicker="About Us" title={about.title} lede={about.lede} />
       <article className="mx-auto grid max-w-[1440px] gap-20 px-[7vw] py-20">
         <Reveal>
-          <section className="grid items-center gap-10 lg:grid-cols-2">
-            <div className="max-w-xl">
-              <h2 className="font-heading text-3xl font-bold">Who We Are</h2>
-              <div className="mt-4 grid gap-4">
-                {about.who.map((paragraph) => (
-                  <p key={paragraph} className="text-sm leading-8 text-[#5c6874]">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
+          <section className="max-w-3xl">
+            <h2 className="font-heading text-3xl font-bold">Who We Are</h2>
+            <div className="mt-4 grid gap-4">
+              {about.who.map((paragraph) => (
+                <p key={paragraph} className="text-sm leading-8 text-[#5c6874]">
+                  {paragraph}
+                </p>
+              ))}
             </div>
-            <figure>
-              <PhotoReveal className="aspect-[16/10]">
-                <SiteImage image={siteImages.about.reception} fill sizes="(max-width: 1024px) 86vw, 44vw" />
-              </PhotoReveal>
-              <figcaption className="mt-3 text-xs leading-6 text-[#8a929a]">An illustrative interior. It is not a Raz Global Supply office.</figcaption>
-            </figure>
           </section>
         </Reveal>
 
@@ -106,31 +97,23 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal>
-          <section className="grid items-center gap-10 border-t border-[#d7d4cc] pt-16 lg:grid-cols-[1.15fr_0.85fr]">
-            <figure>
-              <PhotoReveal className="aspect-[3/2]">
-                <SiteImage image={siteImages.about.meeting} fill sizes="(max-width: 1024px) 86vw, 48vw" />
-              </PhotoReveal>
-              <figcaption className="mt-3 text-xs leading-6 text-[#8a929a]">An illustrative meeting. The people shown are not Raz Global Supply staff.</figcaption>
-            </figure>
-            <div>
-              <h2 className="font-heading text-3xl font-bold">Our Commitment</h2>
-              <div className="mt-4 grid gap-4">
-                {about.commitmentIntro.map((paragraph) => (
-                  <p key={paragraph} className="text-sm leading-8 text-[#5c6874]">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-              <ul className="mt-4 grid gap-2 text-sm leading-7 text-[#5c6874]">
-                {about.commitments.map((item) => (
-                  <li key={item} className="border-l-2 border-[#a77d36] pl-3">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-sm leading-8 text-[#5c6874]">{about.commitmentClose}</p>
+          <section className="max-w-3xl border-t border-[#d7d4cc] pt-16">
+            <h2 className="font-heading text-3xl font-bold">Our Commitment</h2>
+            <div className="mt-4 grid gap-4">
+              {about.commitmentIntro.map((paragraph) => (
+                <p key={paragraph} className="text-sm leading-8 text-[#5c6874]">
+                  {paragraph}
+                </p>
+              ))}
             </div>
+            <ul className="mt-4 grid gap-2 text-sm leading-7 text-[#5c6874]">
+              {about.commitments.map((item) => (
+                <li key={item} className="border-l-2 border-[#a77d36] pl-3">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm leading-8 text-[#5c6874]">{about.commitmentClose}</p>
           </section>
         </Reveal>
 
@@ -144,13 +127,8 @@ export default function AboutPage() {
                 </p>
               ))}
             </div>
-            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <div className="mt-8">
               <Button variant="gold" asChild>
-                <Link href="/supplier-partnership">
-                  Partner With Us <ArrowUpRight />
-                </Link>
-              </Button>
-              <Button variant="light" asChild>
                 <Link href="/contact">Contact Us</Link>
               </Button>
             </div>

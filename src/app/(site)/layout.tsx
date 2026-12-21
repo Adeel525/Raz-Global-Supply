@@ -7,7 +7,6 @@ import { company } from "@/content/site"
 import { cartCount, readCartRequests } from "@/lib/cart-store"
 import { isDatabaseConfigured } from "@/lib/db"
 import { siteUrl } from "@/lib/metadata"
-import { getSettings } from "@/lib/settings"
 
 async function ChromeHeader() {
   await connection()
@@ -25,12 +24,6 @@ async function ChromeHeader() {
 
 async function ChromeFooter() {
   await connection()
-  const settings = isDatabaseConfigured() ? await getSettings() : null
-  const socials = [
-    settings?.socialLinkedIn ? { label: "LinkedIn", href: settings.socialLinkedIn } : null,
-    settings?.socialInstagram ? { label: "Instagram", href: settings.socialInstagram } : null,
-    settings?.socialX ? { label: "X", href: settings.socialX } : null,
-  ].filter((item): item is { label: string; href: string } => Boolean(item))
   const url = siteUrl()?.toString()
   const jsonLd = {
     "@context": "https://schema.org",
@@ -42,7 +35,7 @@ async function ChromeFooter() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <SiteFooter socials={socials} />
+      <SiteFooter />
     </>
   )
 }

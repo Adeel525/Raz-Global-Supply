@@ -14,7 +14,7 @@ export const metadata = pageMetadata("Cart", "Review products selected for purch
 async function CartBody() {
   await connection()
   if (!isDatabaseConfigured()) {
-    return <p className="text-sm leading-7">The shopping cart is available once the product database is configured.</p>
+    return <p className="text-sm leading-7">The shopping cart is not available right now. Please contact our team for product information.</p>
   }
   const requests = await readCartRequests()
   const products = await getProductsForCart(requests.map((line) => line.productId))

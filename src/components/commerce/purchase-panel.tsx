@@ -20,7 +20,7 @@ export function PurchasePanel({ product, commerceEnabled }: { product: CatalogPr
   return (
     <div className="mt-8 border border-[#d7d4cc] bg-white p-6">
       <p className="text-[11px] font-bold tracking-[0.16em] text-[#a77d36] uppercase">
-        {product.commercialMode === "QUOTE_ONLY" ? "Quote only" : product.commercialMode === "QUANTITY_TIERS" ? "Quantity pricing" : "Public price"}
+        {product.commercialMode === "QUOTE_ONLY" ? "Contact for details" : product.commercialMode === "QUANTITY_TIERS" ? "Quantity pricing" : "Public price"}
       </p>
       {price ? <p className="mt-3 font-heading text-3xl font-bold">{formatMoney(price.unitPriceMinor, price.currency)}</p> : <p className="mt-3 text-sm leading-7 text-[#5c6874]">Pricing is discussed directly for this product.</p>}
       <p className="mt-3 text-sm text-[#5c6874]">Minimum order quantity: {product.minimumOrderQuantity}</p>
@@ -46,7 +46,7 @@ export function PurchasePanel({ product, commerceEnabled }: { product: CatalogPr
         </div>
       ) : null}
       <Button variant="outline" className="mt-4 h-11 rounded-none" asChild>
-        <Link href={`/request-a-quote?type=wholesale&product=${encodeURIComponent(product.name)}`}>Request a quote</Link>
+        <Link href="/contact">Contact Us</Link>
       </Button>
     </div>
   )

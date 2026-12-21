@@ -8,9 +8,9 @@ export const metadata = pageMetadata("Order confirmation", "Payment status for a
 
 async function Confirmation({ sessionId }: { sessionId?: string }) {
   await connection()
-  if (!sessionId) return <p>No payment session was provided.</p>
+  if (!sessionId) return <p>This confirmation page needs a completed checkout. Please contact our team if you need help with an order.</p>
   const stripe = getStripe()
-  if (!stripe) return <p>Payment is not configured, so this return cannot be verified and no order will be marked paid.</p>
+  if (!stripe) return <p>Payment confirmation is not available right now. Please contact our team if you need help with an order.</p>
   const session = await stripe.checkout.sessions.retrieve(sessionId)
   const result = await markOrderPaidFromVerifiedSession(session)
   if (result.paid) return <p role="status">Payment confirmed by the provider{result.reference ? ` for order ${result.reference}` : ""}.</p>

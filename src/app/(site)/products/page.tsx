@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/metadata"
 
 export const metadata = pageMetadata(
   "Products",
-  "Published products from Raz Global Supply. The catalogue shows only items an administrator has made public.",
+  "Published products from Raz Global Supply.",
   "/products",
 )
 
@@ -50,9 +50,9 @@ async function Catalogue({ searchParams }: { searchParams: Promise<{ q?: string;
         <button className="h-11 bg-navy px-5 text-[11px] font-bold tracking-[0.12em] text-white uppercase transition-colors duration-300 hover:bg-navy-2" type="submit">Apply</button>
       </form>
       {"error" in result ? (
-        <p className="mt-10 border border-destructive/40 bg-white p-6 text-sm" role="alert">The catalogue could not be loaded. Check the database connection and try again.</p>
+        <p className="mt-10 border border-dashed border-[#c8c2b4] bg-white p-8 text-sm leading-7">Our product portfolio is evolving. Connect with our team to discuss your specific sourcing and supply requirements.</p>
       ) : !result.database ? (
-        <p className="mt-10 border border-dashed border-[#c8c2b4] bg-white p-8 text-sm leading-7">Our product portfolio is evolving. Connect with our team to discuss your specific sourcing and supply requirements. The catalogue database is not connected in this environment.</p>
+        <p className="mt-10 border border-dashed border-[#c8c2b4] bg-white p-8 text-sm leading-7">Our product portfolio is evolving. Connect with our team to discuss your specific sourcing and supply requirements.</p>
       ) : result.items.length === 0 ? (
         <p className="mt-10 border border-dashed border-[#c8c2b4] bg-white p-8 text-sm leading-7">Our product portfolio is evolving. Connect with our team to discuss your specific sourcing and supply requirements.</p>
       ) : (
@@ -65,7 +65,7 @@ async function Catalogue({ searchParams }: { searchParams: Promise<{ q?: string;
                     {product.imageUrl ? <Image src={product.imageUrl} alt={product.imageAlt ?? ""} width={640} height={320} unoptimized className="mb-4 h-40 w-full object-cover" /> : <div className="mb-4 grid h-40 place-items-center bg-navy font-heading text-3xl text-gold">R</div>}
                   </ViewTransition>
                   <h2 className="font-heading text-xl font-bold">{product.name}</h2>
-                  <p className="mt-2 text-sm leading-6 text-[#5c6874]">{product.commercialMode === "QUOTE_ONLY" || product.priceMinor == null || !product.currency ? "Quote only" : formatMoney(product.priceMinor, product.currency)}</p>
+                  <p className="mt-2 text-sm leading-6 text-[#5c6874]">{product.commercialMode === "QUOTE_ONLY" || product.priceMinor == null || !product.currency ? "Contact for details" : formatMoney(product.priceMinor, product.currency)}</p>
                 </Link>
               </li>
             ))}
@@ -83,7 +83,7 @@ async function Catalogue({ searchParams }: { searchParams: Promise<{ q?: string;
 export default function ProductsPage({ searchParams }: { searchParams: Promise<{ q?: string; category?: string; sort?: string; page?: string }> }) {
   return (
     <>
-      <PageHeader kicker="Products" title="A catalogue that grows with the business." lede="Published products appear here. Nothing is invented to fill an empty shelf." />
+      <PageHeader kicker="Products" title="A catalogue that grows with the business." lede="Published products appear here as the portfolio develops." />
       <Suspense fallback={<div className="px-[7vw] py-16"><div className="h-40 animate-pulse bg-[#e7e4dc]" /></div>}>
         <Catalogue searchParams={searchParams} />
       </Suspense>

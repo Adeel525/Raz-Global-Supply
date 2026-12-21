@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 import { getPrisma } from "@/lib/db"
 import { siteUrl } from "@/lib/metadata"
 
-const paths = ["", "/about", "/capabilities", "/products", "/global-trade", "/supplier-partnership", "/request-a-quote", "/contact", "/privacy-policy", "/terms", "/shipping-returns"]
+const paths = ["", "/about", "/capabilities", "/products", "/contact", "/privacy-policy", "/terms", "/shipping-returns"]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl()?.origin ?? ""

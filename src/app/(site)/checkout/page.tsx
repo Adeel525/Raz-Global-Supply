@@ -14,7 +14,7 @@ export const metadata = pageMetadata("Checkout", "Secure checkout for published,
 
 async function CheckoutBody({ cancelled }: { cancelled: boolean }) {
   await connection()
-  if (!isDatabaseConfigured()) return <p className="text-sm">Checkout needs a configured database.</p>
+  if (!isDatabaseConfigured()) return <p className="text-sm">Checkout is not available right now. Please contact our team for product information.</p>
   const requests = await readCartRequests()
   const products = await getProductsForCart(requests.map((line) => line.productId))
   const settings = await getSettings()
