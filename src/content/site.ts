@@ -5,7 +5,7 @@ export const company = {
   statement:
     "RAZ Global Supply is a U.S.-based wholesale distribution and e-commerce company with an international sourcing perspective and a North American market focus.",
   positioning: "Greater Chicago Area, Illinois, United States",
-  announcement: ["Global sourcing", "Wholesale distribution", "International trade (E-Commerce)"],
+  announcement: ["Global sourcing", "Wholesale distribution", "E-Commerce"],
   email: "info@razglobalsupply.com",
   locationLines: ["Greater Chicago Area", "Illinois, United States"],
 } as const

@@ -109,10 +109,15 @@ export function HeroScrollStage() {
       frame = window.requestAnimationFrame(loop)
     }
 
+    const onViewportChange = () => update()
     loop()
+    window.addEventListener("resize", onViewportChange)
+    window.visualViewport?.addEventListener("resize", onViewportChange)
     return () => {
       running = false
       window.cancelAnimationFrame(frame)
+      window.removeEventListener("resize", onViewportChange)
+      window.visualViewport?.removeEventListener("resize", onViewportChange)
     }
   }, [mode])
 
@@ -132,22 +137,25 @@ export function HeroScrollStage() {
 
       <div className="hero-scroll-content">
         <div className="hero-dissolve-runway">
-        <section className="hero-stage-panel relative bg-navy text-white min-[1440px]:grid min-[1440px]:overflow-hidden">
-          <div className="hero-photo relative min-[1440px]:col-start-1 min-[1440px]:row-start-1 min-[1440px]:self-start">
-            <SiteImage
-              image={siteImages.hero.main}
-              priority
-              sizes="100vw"
-              fit="contain"
-              className="hero-photo-image block h-auto w-full"
-            />
-            <div className="hero-photo-veil" aria-hidden="true" />
-            <div className="hero-photo-melt" aria-hidden="true" />
+        <section className="hero-stage-panel relative bg-navy text-white lg:grid lg:overflow-hidden">
+          <div className="hero-photo relative lg:col-start-1 lg:row-start-1 lg:self-start">
+            <div className="hero-photo-frame relative w-full">
+              <SiteImage
+                image={siteImages.hero.main}
+                priority
+                fill
+                sizes="100vw"
+                fit="cover"
+                className="hero-photo-image"
+              />
+              <div className="hero-photo-veil" aria-hidden="true" />
+              <div className="hero-photo-melt" aria-hidden="true" />
+            </div>
           </div>
-          <div className="hero-photo-shade absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(5,14,25,0.88)_0%,rgba(5,17,30,0.55)_38%,rgba(5,17,30,0.18)_72%),linear-gradient(180deg,rgba(5,14,25,0.28),transparent_28%,rgba(5,14,25,0.45))] min-[1440px]:block" />
+          <div className="hero-photo-shade absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(7,21,37,0.60)_0%,rgba(7,21,37,0.38)_32%,rgba(7,21,37,0.14)_52%,transparent_70%),linear-gradient(180deg,rgba(7,21,37,0.08),transparent_28%,rgba(7,21,37,0.12))] lg:block" />
           <div className="hero-copy-layer">
-          <div className="hero-copy relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-center px-[7vw] py-12 min-[1440px]:col-start-1 min-[1440px]:row-start-1 min-[1440px]:py-0 min-[1440px]:pt-12 min-[1440px]:pb-16">
-            <h1 className="hero-enter max-w-3xl font-heading text-[3.1rem] leading-[1.02] font-extrabold tracking-[-0.045em] sm:text-6xl lg:text-7xl">
+          <div className="hero-copy relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-center px-[7vw] py-12 lg:col-start-1 lg:row-start-1 lg:py-0 lg:pt-10 lg:pb-14 min-[1440px]:pt-12 min-[1440px]:pb-16">
+            <h1 className="hero-enter max-w-3xl font-heading text-[3.1rem] leading-[1.02] font-extrabold tracking-[-0.045em] sm:text-6xl lg:text-[3.6rem] min-[1440px]:text-7xl">
               Connecting Markets.
               <span className="mt-2 block text-gold">Delivering Possibilities.</span>
             </h1>
@@ -160,7 +168,7 @@ export function HeroScrollStage() {
               </Link>
             </div>
           </div>
-          <div className="hero-copy hero-enter hero-enter-4 relative z-10 flex justify-between px-[7vw] pb-6 text-[9px] tracking-[0.18em] text-[#c1cbd4] uppercase min-[1440px]:absolute min-[1440px]:right-[7vw] min-[1440px]:bottom-6 min-[1440px]:left-[7vw] min-[1440px]:px-0 min-[1440px]:pb-0">
+          <div className="hero-copy hero-enter hero-enter-4 relative z-10 flex justify-between px-[7vw] pb-6 text-[9px] tracking-[0.18em] text-[#c1cbd4] uppercase lg:absolute lg:right-[7vw] lg:bottom-6 lg:left-[7vw] lg:px-0 lg:pb-0">
             <span>North America based</span>
             <span className="hidden sm:inline">Built for global commerce</span>
           </div>

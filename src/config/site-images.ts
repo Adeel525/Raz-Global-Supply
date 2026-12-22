@@ -15,11 +15,11 @@ function photo(file: string, width: number, height: number, alt: string, objectP
 export const siteImages = {
   hero: {
     main: photo(
-      "nighttime-container-port.jpg",
-      6016,
-      2359,
-      "Night photograph of a container terminal, with cranes and lit container rows",
-      "28% center",
+      "aerial-cargo-ship-tugboats.jpg",
+      5378,
+      3589,
+      "Daylight aerial photograph of a cargo ship guided by tugboats in a commercial harbour",
+      "82% 56%",
     ),
     existingAlternative: {
       src: "/images/hero-port.png",
